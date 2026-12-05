@@ -1,0 +1,23 @@
+{% extends 'detector/base.html' %} <!-- আপনার base template এর নাম দিন -->
+
+{% block content %}
+<h2>Recent Scans</h2>
+<table border="1" style="width: 100%; text-align: left;">
+    <tr>
+        <th>URL</th>
+        <th>Result</th>
+        <th>Confidence</th>
+        <th>Time</th>
+    </tr>
+    {% for scan in scans %}
+    <tr>
+        <td>{{ scan.url }}</td>
+        <td>{{ scan.result }}</td>
+        <td>{{ scan.confidence }}%</td>
+        <td>{{ scan.created_at|date:"Y-m-d H:i" }}</td> <!-- মডেলে created_at থাকলে -->
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No history found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
